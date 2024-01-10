@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
+import Badge from "../components/Badge.astro";
+import LinkedInIcon from "../components/icons/LinkedIn.astro";
+import SocialPill from "../components/SocialPill.astro";
+import MailIcon from "../components/icons/Mail.astro";
+---
+
+<Layout title="Resistencia al fuego.">
+  <main>
+    <section class="w-full mx-auto lg:w-[740px] py-44">
+      <img
+        class="rounded-full w-12 h-12 mb-4"
+        src="https://img.freepik.com/vector-gratis/logotipo-fuego-naranja_78370-543.jpg?w=740&t=st=1704611108~exp=1704611708~hmac=91db746c78db8f5560cf6fd778fa8afa2cdc594895cdc62d909ea4865a05a313"
+        alt="jaga photo"
+      />
+      <h1 class="text-white text-5xl font-bold flex flex-row gap-x-4 pb-10">
+        Hola, soy JAGA<a
+          href="https://www.linkedin.com/in/joaqu%C3%ADn-abieser-guti%C3%A9rrez-acu%C3%B1a-5ab13b242/"
+          target="_blank"
+          rel="noopener"
+          class="flex justify-center items-center"
+        >
+          <Badge>Disponible para trabajar</Badge>
+        </a>
+      </h1>
+      <h2 class="text-2xl text-wrap">
+        <span>+45 años de experiencia.</span><span class="text-yellow-200/90">
+          Laboratorista dedicado al ensayo de fuego en materiales de la
+          construccion.</span
+        >
+        <span class="text-red-200/90"> De Santiago, Chile.</span><span
+          class="opacity-75"
+        >
+          Especializado en ensayos de resistencia al fuego...etc.</span
+        >
+      </h2>
+      <nav class="flex gap-2">
+        <SocialPill
+          href="https://www.linkedin.com/in/joaqu%C3%ADn-abieser-guti%C3%A9rrez-acu%C3%B1a-5ab13b242/"
+        >
+          <LinkedInIcon class="w-6 h-6" />
+          LinkedIn
+        </SocialPill>
+        <SocialPill href="#">
+          <MailIcon class="w-6 h-6" />
+          jaga@jaga.cl
+        </SocialPill>
+      </nav>
+    </section>
+  </main>
+</Layout>
