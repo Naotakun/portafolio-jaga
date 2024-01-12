@@ -9,6 +9,7 @@ import MailIcon from "../components/icons/Mail.astro";
 import Experience from "../components/Experience.astro";
 import BriefCase from "../components/icons/BriefCase.astro";
 import FlameIcon from "../components/icons/Flame.astro";
+import Projects from "../components/Projects.astro";
 ---
 
 <Layout
@@ -16,7 +17,7 @@ import FlameIcon from "../components/icons/Flame.astro";
   description="Contrata a jaga para asesoramiento o informacion de resistencia al fuego..."
 >
   <main class="px-4">
-    <SectionContainer class="py-44 pb-24">
+    <SectionContainer class="py-44 pb-32">
       <img
         class="rounded-full size-12 mb-4"
         src="https://img.freepik.com/vector-gratis/logotipo-fuego-naranja_78370-543.jpg?w=740&t=st=1704611108~exp=1704611708~hmac=91db746c78db8f5560cf6fd778fa8afa2cdc594895cdc62d909ea4865a05a313"
@@ -60,7 +61,7 @@ import FlameIcon from "../components/icons/Flame.astro";
     </SectionContainer>
 
     <SectionContainer id="experiencia">
-      <h2 class="text-2xl font-semibold mb-7 flex gap-x-3 items-center">
+      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
         <BriefCase class="size-6" />
         Experiencia Laboral
       </h2>
@@ -68,11 +69,11 @@ import FlameIcon from "../components/icons/Flame.astro";
     </SectionContainer>
 
     <SectionContainer id="experiencia">
-      <h2 class="text-2xl font-semibold mb-7 flex gap-x-3 items-center">
+      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
         <FlameIcon class="size-6" />
         Proyectos
       </h2>
-      <Experience />
+      <Projects />
     </SectionContainer>
   </main>
 </Layout>
