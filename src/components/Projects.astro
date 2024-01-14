@@ -1,11 +1,26 @@
 ---
+import FireIcon from "./icons/Fire.astro";
+
+const TAGS = {
+  FIRE: {
+    name: "Fuego",
+    class: "bg-black text-white",
+    icon: FireIcon,
+  },
+  TEST: {
+    name: "Ensayo",
+    class: "bg-black text-blue-200",
+    icon: FireIcon,
+  },
+};
+
 const PROJECTS = [
   {
     title: "project 1",
     description: "Lore ipsum asdasdkjasdkjasdkjasdkassksksksksksksksksksksks",
     link: "#",
     image: "https://via.placeholder.com/300x200",
-    tags: ["fuego", "ensayos", "etc"],
+    tags: [TAGS.FIRE, TAGS.TEST],
   },
 ];
 ---
@@ -13,14 +28,25 @@ const PROJECTS = [
 {
   PROJECTS.map(({ image, title, description, tags }) => (
     <article>
-      <h3>{title}</h3>
-      <p>{description}</p>
-      <ul>
+      <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
+      <p class="text-lg mb-4 text-pretty">{description}</p>
+      <ul class="flex gap-x-2 flex-row mb-2">
         {tags.map((tag) => (
-          <li>{tag}</li>
+          <li>
+            <span
+              class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`}
+            >
+              <tag.icon class="size-4" />
+              {tag.name}
+            </span>
+          </li>
         ))}
       </ul>
-      <img src={image} alt={`Captura de pantalla del proyecto ${image}`} />
+      <img
+        class="rounded shadow-2xl shadow-white/10"
+        src={image}
+        alt={`Captura de pantalla del proyecto ${image}`}
+      />
     </article>
   ))
 }
