@@ -1,0 +1,27 @@
+---
+import LinkedInIcon from "./icons/LinkedIn.astro";
+import MailIcon from "./icons/Mail.astro";
+import WhatsAppIcon from "./icons/WhatsApp.astro";
+import SocialPill from "./SocialPill.astro";
+import { SITE } from "../data/site";
+---
+
+<p class="text-lg text-pretty max-w-[700px]">
+  ¿Tienes un proyecto que requiere asesoría de fuego o materiales de
+  construcción, revisión de informes de ensayo o acompañamiento en
+  certificación? Escríbeme y conversemos.
+</p>
+<nav class="flex gap-4 mt-8 flex-wrap">
+  <SocialPill href={`mailto:${SITE.email}`}>
+    <MailIcon class="size-4 md:size-6" />
+    {SITE.email}
+  </SocialPill>
+  <SocialPill href={`https://wa.me/${SITE.whatsapp}`}>
+    <WhatsAppIcon class="size-4 md:size-6" />
+    WhatsApp
+  </SocialPill>
+  <SocialPill href={SITE.linkedin}>
+    <LinkedInIcon class="size-4 md:size-6" />
+    LinkedIn
+  </SocialPill>
+</nav>

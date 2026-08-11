@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="10%" r="90%">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="55%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="32" y="32" width="1136" height="566" rx="24" fill="none" stroke="#fbbf24" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="128" cy="150" r="52" fill="url(#flame)"/>
+  <text x="128" y="176" font-family="system-ui, sans-serif" font-size="60" font-weight="700" fill="#ffffff" text-anchor="middle">J</text>
+  <text x="128" y="270" font-family="system-ui, sans-serif" font-size="34" font-weight="600" fill="#fbbf24" letter-spacing="6">JAGA</text>
+  <text x="180" y="170" font-family="system-ui, sans-serif" font-size="52" font-weight="700" fill="#ffffff">Asesorías en Resistencia al Fuego</text>
+  <text x="180" y="228" font-family="system-ui, sans-serif" font-size="34" fill="#e7e5e4">Joaquín Abieser Gutiérrez Acuña · +45 años de experiencia</text>
+  <text x="180" y="284" font-family="system-ui, sans-serif" font-size="30" fill="#a8a29e">Consultor independiente en materiales de construcción</text>
+  <text x="180" y="338" font-family="system-ui, sans-serif" font-size="30" fill="#a8a29e">Santiago de Chile · NCh 935 · ISO 834 · EN 1363</text>
+  <text x="128" y="500" font-family="system-ui, sans-serif" font-size="26" fill="#d6d3d1">jaga@jaga.cl · +56 9 0000 0000</text>
+</svg>

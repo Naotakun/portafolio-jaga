@@ -1,0 +1,20 @@
+---
+import { SERVICES } from "../data/services";
+import ShieldIcon from "./icons/Shield.astro";
+---
+
+<ul class="grid sm:grid-cols-2 gap-6">
+  {
+    SERVICES.map(({ title, description }) => (
+      <li
+        class="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/5 p-4"
+      >
+        <div class="flex items-center gap-x-3">
+          <ShieldIcon class="size-5 text-yellow-200 shrink-0" />
+          <h3 class="text-lg font-semibold text-white">{title}</h3>
+        </div>
+        <p class="text-base text-pretty text-gray-300">{description}</p>
+      </li>
+    ))
+  }
+</ul>

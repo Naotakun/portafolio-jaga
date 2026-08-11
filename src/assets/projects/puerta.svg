@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Imagen de referencia de la puerta cortafuego">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="150" y="60" width="340" height="240" fill="#374151" stroke="#4b5563" stroke-width="3"/>
+  <circle cx="460" cy="180" r="8" fill="#9ca3af"/>
+  <path d="M320 40 L340 90 A28 28 0 0 1 300 90 Z" fill="url(#flame)"/>
+  <text x="320" y="336" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" fill="#fde68a" text-anchor="middle">Puerta cortafuego</text>
+  <text x="320" y="354" font-family="system-ui, sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">Imagen de referencia - reemplazar</text>
+</svg>

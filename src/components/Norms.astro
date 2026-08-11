@@ -1,0 +1,16 @@
+---
+import { NORMS } from "../data/norms";
+---
+
+<ul
+  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-[760px]"
+>
+  {
+    NORMS.map(({ code, name }) => (
+      <li class="rounded-xl border border-white/10 bg-white/5 p-4">
+        <p class="text-xl font-bold text-yellow-200">{code}</p>
+        <p class="text-sm text-gray-300 mt-1">{name}</p>
+      </li>
+    ))
+  }
+</ul>
