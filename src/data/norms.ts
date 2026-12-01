@@ -3,29 +3,30 @@ export interface Norm {
   name: string;
 }
 
+// Solo normas y ensayos que aparecen en la trayectoria documentada.
 export const NORMS: Norm[] = [
   {
-    code: "NCh 935",
-    name: "Prevención de incendio en edificios · Ensayo de resistencia al fuego",
+    code: "NCh 935/1",
+    name: "Resistencia al fuego de elementos de construcción: muros, tabiques, losas, techumbres y entrepisos",
   },
   {
-    code: "ISO 834-1",
-    name: "Fire resistance tests · Elements of building construction",
+    code: "NCh 935/2",
+    name: "Resistencia al fuego de puertas y otros elementos de cierre",
   },
   {
-    code: "ASTM E119",
-    name: "Standard test methods for fire tests of building construction and materials",
+    code: "Comportamiento al fuego",
+    name: "No combustibilidad, autoextinción y retardo en pinturas; plásticos, telas, alfombras, maderas y barnices",
   },
   {
-    code: "UL 263",
-    name: "Fire tests of building construction and materials",
+    code: "Extintores",
+    name: "Ensayo, inspección y certificación de extintores",
   },
   {
-    code: "EN 1363-1",
-    name: "Fire resistance tests · General requirements",
+    code: "Térmica",
+    name: "Ensayos de conductividad y transmitancia térmica",
   },
   {
-    code: "Acreditación INN",
-    name: "Acreditación de laboratorios de ensayo conforme a NCh-ISO/IEC 17025",
+    code: "Laboratorio acreditado",
+    name: "Experiencia en el Laboratorio de Incendios de IDIEM, con ensayo de resistencia al fuego acreditado ante el INN desde 2005",
   },
 ];

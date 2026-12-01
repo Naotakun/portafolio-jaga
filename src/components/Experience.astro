@@ -1,14 +1,49 @@
 ---
-import ExperienceItem from "./ExperienceItem.astro";
 import { EXPERIENCE } from "../data/experience";
+import { NORMS } from "../data/norms";
 ---
 
-<ol class="relative border-s border-gray-200 ml-3">
-  {
-    EXPERIENCE.map((experience) => (
-      <li class="mb-10 ms-4">
-        <ExperienceItem {...experience} />
-      </li>
-    ))
-  }
-</ol>
+<section id="trayectoria" class="border-t border-line bg-surface py-20 sm:py-24">
+  <div class="container-page grid gap-16 lg:grid-cols-[1.3fr_1fr]">
+    <div>
+      <p class="eyebrow">Trayectoria</p>
+      <h2 class="section-title">De 1978 a hoy</h2>
+      <ol class="mt-10 border-l-2 border-line">
+        {
+          EXPERIENCE.map(({ date, title, description }, index) => (
+            <li class="relative pb-10 pl-8 last:pb-0">
+              <span
+                class:list={[
+                  "absolute top-1.5 -left-[9px] size-4 rounded-full border-2",
+                  index === EXPERIENCE.length - 1
+                    ? "border-brand bg-brand"
+                    : "border-brand bg-surface",
+                ]}
+                aria-hidden="true"
+              />
+              <p class="text-sm font-semibold text-brand">{date}</p>
+              <h3 class="mt-1 text-lg font-semibold">{title}</h3>
+              <p class="mt-2 text-muted">{description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <aside aria-labelledby="normas-titulo">
+      <div class="card bg-paper p-6 sm:p-8 lg:sticky lg:top-24">
+        <h3 id="normas-titulo" class="text-xl font-bold">Normas y especialidades</h3>
+        <dl class="mt-6 divide-y divide-line">
+          {
+            NORMS.map(({ code, name }) => (
+              <div class="py-4 first:pt-0 last:pb-0">
+                <dt class="font-semibold">{code}</dt>
+                <dd class="mt-1 text-sm text-muted">{name}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>

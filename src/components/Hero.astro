@@ -1,0 +1,100 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import WhatsAppIcon from "./icons/WhatsApp.astro";
+import heroPhoto from "../assets/fotos/fuego-vertical.jpg";
+import { SITE, WHATSAPP_URL } from "../data/site";
+
+const initials = SITE.shortName
+  .split(" ")
+  .filter((_, i, parts) => i === 0 || i === parts.length - 2)
+  .map((word) => word[0])
+  .join("");
+
+const audiences = ["Fabricantes", "Constructoras", "Arquitectura e ingeniería", "ITO y mandantes"];
+---
+
+<section id="top" class="relative overflow-hidden">
+  <div class="container-page grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+    <div>
+      <div class="flex items-center gap-4">
+        {
+          SITE.portrait ? (
+            <Image
+              src={SITE.portrait}
+              alt={`Retrato de ${SITE.shortName}`}
+              width={112}
+              height={112}
+              class="size-14 rounded-full object-cover ring-2 ring-brand/30"
+              loading="eager"
+            />
+          ) : (
+            <span
+              class="grid size-14 place-items-center rounded-full bg-night text-lg font-bold tracking-wide text-ember"
+              aria-hidden="true"
+            >
+              {initials}
+            </span>
+          )
+        }
+        <div class="leading-snug">
+          <p class="font-semibold">{SITE.shortName}</p>
+          <p class="text-sm text-muted">{SITE.role} · {SITE.city}</p>
+        </div>
+      </div>
+
+      <h1 class="mt-8 text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+        {SITE.yearsOfExperience} años ensayando materiales frente al fuego.{" "}
+        <span class="text-brand">Hoy, al servicio de tu proyecto.</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg text-muted sm:text-xl">
+        Fui laboratorista e inspector del Laboratorio de Incendios de IDIEM, en la
+        Universidad de Chile. Te ayudo a preparar tus productos para un ensayo, revisar
+        la protección pasiva en obra y entender los informes antes de decidir.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={WHATSAPP_URL} class="btn btn-primary" target="_blank" rel="noopener">
+          <WhatsAppIcon class="size-5" />
+          Escríbeme por WhatsApp
+        </a>
+        <a href="#servicios" class="btn btn-secondary">
+          Ver servicios
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </div>
+
+      <div class="mt-10">
+        <p class="text-sm font-medium text-muted">Trabajo con</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {
+            audiences.map((item) => (
+              <li class="rounded-full border border-line bg-surface px-3 py-1 text-sm">{item}</li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <figure class="relative">
+      <div class="overflow-hidden rounded-3xl bg-night shadow-xl shadow-ink/10">
+        <Image
+          src={heroPhoto}
+          alt="Puerta de madera en llamas durante un ensayo de resistencia al fuego en horno vertical"
+          widths={[480, 720, 908]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          class="aspect-[4/5] w-full object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <figcaption
+        class="absolute right-4 bottom-4 left-4 rounded-xl bg-night/85 px-4 py-3 text-sm text-white backdrop-blur sm:right-auto sm:max-w-xs"
+      >
+        <span class="font-semibold text-ember">NCh 935/2</span> · Ensayo de una puerta en horno
+        vertical, Laboratorio de Incendios de IDIEM.
+      </figcaption>
+    </figure>
+  </div>
+</section>

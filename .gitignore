@@ -19,3 +19,6 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# Documentos personales de referencia (no publicar)
+*.pdf

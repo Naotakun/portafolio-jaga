@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  inverted?: boolean;
+}
+
+const { inverted = false } = Astro.props;
+---
+
+<a href="#top" class="group inline-flex items-center gap-3" aria-label="JAGA, volver al inicio">
+  <span
+    class:list={[
+      "grid size-10 place-items-center rounded-xl",
+      inverted ? "bg-white/10 text-ember" : "bg-night text-ember",
+    ]}
+  >
+    <Icon name="flame" class="size-6" />
+  </span>
+  <span class="leading-tight">
+    <span class:list={["block text-lg font-bold tracking-wide", inverted ? "text-white" : "text-ink"]}>
+      JAGA
+    </span>
+    <span class:list={["block text-xs", inverted ? "text-white/70" : "text-muted"]}>
+      Resistencia al fuego
+    </span>
+  </span>
+</a>

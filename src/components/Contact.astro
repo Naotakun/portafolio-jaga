@@ -1,27 +1,68 @@
 ---
-import LinkedInIcon from "./icons/LinkedIn.astro";
-import MailIcon from "./icons/Mail.astro";
+import Icon from "./Icon.astro";
 import WhatsAppIcon from "./icons/WhatsApp.astro";
-import SocialPill from "./SocialPill.astro";
-import { SITE } from "../data/site";
+import LinkedInIcon from "./icons/LinkedIn.astro";
+import { MAIL_URL, SITE, WHATSAPP_URL } from "../data/site";
 ---
 
-<p class="text-lg text-pretty max-w-[700px]">
-  ¿Tienes un proyecto que requiere asesoría de fuego o materiales de
-  construcción, revisión de informes de ensayo o acompañamiento en
-  certificación? Escríbeme y conversemos.
-</p>
-<nav class="flex gap-4 mt-8 flex-wrap">
-  <SocialPill href={`mailto:${SITE.email}`}>
-    <MailIcon class="size-4 md:size-6" />
-    {SITE.email}
-  </SocialPill>
-  <SocialPill href={`https://wa.me/${SITE.whatsapp}`}>
-    <WhatsAppIcon class="size-4 md:size-6" />
-    WhatsApp
-  </SocialPill>
-  <SocialPill href={SITE.linkedin}>
-    <LinkedInIcon class="size-4 md:size-6" />
-    LinkedIn
-  </SocialPill>
-</nav>
+<section id="contacto" class="pb-20 sm:pb-24">
+  <div class="container-page">
+    <div class="overflow-hidden rounded-3xl bg-night px-6 py-12 text-white sm:px-12 sm:py-16">
+      <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+          <p class="text-sm font-semibold tracking-wide text-ember uppercase">Contacto</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            Cuéntame tu caso y te respondo personalmente
+          </h2>
+          <p class="mt-4 max-w-xl text-lg text-white/75">
+            ¿Necesitas una inspección en obra, preparar un producto para un ensayo, entender un
+            informe o capacitar a tu equipo? Escríbeme y conversemos.
+          </p>
+        </div>
+
+        <ul class="space-y-3">
+          <li>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener"
+              class="flex min-h-16 items-center gap-4 rounded-2xl bg-brand px-5 py-3 transition-colors hover:bg-brand-dark"
+            >
+              <WhatsAppIcon class="size-6 shrink-0" />
+              <span>
+                <span class="block font-semibold">WhatsApp</span>
+                <span class="block text-sm text-white/85">{SITE.phoneDisplay}</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={MAIL_URL}
+              class="flex min-h-16 items-center gap-4 rounded-2xl bg-white/10 px-5 py-3 transition-colors hover:bg-white/15"
+            >
+              <Icon name="mail" class="size-6 shrink-0 text-ember" />
+              <span class="min-w-0">
+                <span class="block font-semibold">Correo</span>
+                <span class="block text-sm break-all text-white/75">{SITE.email}</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.linkedin}
+              target="_blank"
+              rel="noopener"
+              class="flex min-h-16 items-center gap-4 rounded-2xl bg-white/10 px-5 py-3 transition-colors hover:bg-white/15"
+            >
+              <LinkedInIcon class="size-6 shrink-0 text-ember" />
+              <span>
+                <span class="block font-semibold">LinkedIn</span>
+                <span class="block text-sm text-white/75">Perfil profesional</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

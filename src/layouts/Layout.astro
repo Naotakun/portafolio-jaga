@@ -17,6 +17,11 @@ const { description, title } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(ogImageSrc.src, Astro.site);
 const siteName = `${SITE.name} · Asesorías en Resistencia al Fuego`;
+const address = {
+  "@type": "PostalAddress",
+  addressLocality: "Santiago",
+  addressCountry: "CL",
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -26,12 +31,11 @@ const jsonLd = {
       "@id": `${canonicalURL}#person`,
       name: SITE.fullName,
       alternateName: SITE.name,
-      jobTitle: "Consultor independiente en resistencia al fuego",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Santiago",
-        addressCountry: "CL",
-      },
+      jobTitle: SITE.role,
+      email: SITE.email,
+      telephone: SITE.phoneDisplay.replaceAll(" ", ""),
+      address,
+      alumniOf: { "@type": "EducationalOrganization", name: "INACAP" },
       sameAs: [SITE.linkedin],
     },
     {
@@ -40,11 +44,10 @@ const jsonLd = {
       url: canonicalURL,
       image: ogImage,
       description,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Santiago",
-        addressCountry: "CL",
-      },
+      email: SITE.email,
+      telephone: SITE.phoneDisplay.replaceAll(" ", ""),
+      address,
+      areaServed: { "@type": "Country", name: "Chile" },
       founder: { "@id": `${canonicalURL}#person` },
       makesOffer: SERVICES.map((service) => ({
         "@type": "Offer",
@@ -60,13 +63,13 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#fafaf7" />
     <link rel="icon" type="image/svg+xml" href={favicon.src} />
     <link rel="canonical" href={canonicalURL} />
 
@@ -77,54 +80,30 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <title>{title}</title>
   </head>
 
-  <body>
+  <body class="flex min-h-screen flex-col">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-yellow-200 focus:px-4 focus:py-2 focus:text-black"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
     >
       Saltar al contenido
     </a>
-    <div
-      class="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-    >
-    </div>
     <Header />
-    <slot />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
     <Footer />
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: dark;
-  }
-
-  html {
-    font-family: "Onest Variable", system-ui, sans-serif;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background: #050505;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  @media (prefers-reduce-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-</style>

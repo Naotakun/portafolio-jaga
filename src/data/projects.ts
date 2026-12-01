@@ -1,36 +1,69 @@
-import muroImg from "../assets/projects/muro.svg";
-import puertaImg from "../assets/projects/puerta.svg";
-import intumescenteImg from "../assets/projects/intumescente.svg";
+import type { ImageMetadata } from "astro";
+import fuegoMuro from "../assets/fotos/fuego-muro.jpg";
+import fuegoHorizontal from "../assets/fotos/fuego-horizontal.jpg";
+import noCombustibilidad from "../assets/fotos/no-combustibilidad.jpg";
+import extintores from "../assets/fotos/extintores.jpg";
+import inspeccionEscalera from "../assets/fotos/inspeccion-escalera.jpg";
+import transmitancia from "../assets/fotos/transmitancia.jpg";
 
-export type TagId = "fire" | "test" | "norm";
+export type TagId = "fire" | "test" | "norm" | "field" | "thermal";
 
 export interface Project {
   title: string;
   description: string;
-  image: string;
+  image: ImageMetadata;
+  alt: string;
   tags: TagId[];
 }
 
+// Ensayos e inspecciones ejecutados como laboratorista e inspector en IDIEM (1979–2023).
 export const PROJECTS: Project[] = [
   {
-    title: "Ensayo de muro cortafuego",
+    title: "Resistencia al fuego vertical",
     description:
-      "Evaluación de estabilidad al fuego de un sistema de tabiquería en base a paneles de yeso y aislación, siguiendo procedimientos de ensayo normalizados.",
-    image: muroImg.src,
-    tags: ["fire", "test"],
-  },
-  {
-    title: "Certificación de puertas cortafuego",
-    description:
-      "Ensayo de integridad y aislamiento térmico de puertas metálicas cortafuego, verificando su desempeño para su uso en vías de evacuación.",
-    image: puertaImg.src,
+      "Ensayos de muros, tabiques y puertas en horno vertical bajo NCh 935/1 y NCh 935/2, evaluando estabilidad, integridad y aislación térmica.",
+    image: fuegoMuro,
+    alt: "Panel expuesto al fuego durante un ensayo de resistencia al fuego en horno vertical",
     tags: ["fire", "test", "norm"],
   },
   {
-    title: "Recubrimientos intumescentes en acero",
+    title: "Resistencia al fuego horizontal",
     description:
-      "Verificación del comportamiento de pinturas y recubrimientos intumescentes sobre elementos estructurales de acero expuestos a fuego.",
-    image: intumescenteImg.src,
-    tags: ["fire", "norm"],
+      "Ensayos de losas, techumbres y entrepisos bajo NCh 935/1, con control de temperaturas y registro del comportamiento del elemento.",
+    image: fuegoHorizontal,
+    alt: "Ensayo de resistencia al fuego en horno horizontal",
+    tags: ["fire", "test", "norm"],
+  },
+  {
+    title: "Comportamiento al fuego",
+    description:
+      "Ensayos de no combustibilidad y de comportamiento al fuego de plásticos flexibles y autosoportantes, telas, alfombras, maderas y barnices.",
+    image: noCombustibilidad,
+    alt: "Ensayo de no combustibilidad en horno de laboratorio",
+    tags: ["fire", "test"],
+  },
+  {
+    title: "Ensayo y certificación de extintores",
+    description:
+      "Ensayo, inspección y certificación de extintores desde los años 90, cuando IDIEM comenzó la certificación oficial de estos equipos.",
+    image: extintores,
+    alt: "Ensayo de extintor sobre un fuego de prueba",
+    tags: ["fire", "test"],
+  },
+  {
+    title: "Inspecciones en terreno",
+    description:
+      "Inspecciones a lo largo del país: resistencia al fuego de escaleras, aislación térmica, pinturas intumescentes y acústica.",
+    image: inspeccionEscalera,
+    alt: "Inspección de una escalera de madera en obra",
+    tags: ["field"],
+  },
+  {
+    title: "Ensayos térmicos",
+    description:
+      "Ensayos de transmitancia y conductividad térmica en cámara térmica; la mayoría de los ensayos de transmitancia de IDIEM en los años 80 y 90.",
+    image: transmitancia,
+    alt: "Preparación de un ensayo de transmitancia térmica",
+    tags: ["thermal", "test"],
   },
 ];

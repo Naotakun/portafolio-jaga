@@ -1,56 +1,50 @@
 ---
-import FireIcon from "./icons/Fire.astro";
-import FlameIcon from "./icons/Flame.astro";
+import { Image } from "astro:assets";
 import { PROJECTS, type TagId } from "../data/projects";
 
-const TAGS: Record<TagId, { name: string; class: string; icon: typeof FireIcon }> = {
-  fire: {
-    name: "Fuego",
-    class: "bg-black text-white",
-    icon: FireIcon,
-  },
-  test: {
-    name: "Ensayo",
-    class: "bg-black text-blue-200",
-    icon: FireIcon,
-  },
-  norm: {
-    name: "Norma",
-    class: "bg-black text-yellow-200",
-    icon: FlameIcon,
-  },
+const TAGS: Record<TagId, string> = {
+  fire: "Fuego",
+  test: "Ensayo",
+  norm: "NCh 935",
+  field: "Terreno",
+  thermal: "Térmica",
 };
 ---
 
-<ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-  {
-    PROJECTS.map(({ image, title, description, tags }) => (
-      <li class="flex flex-col gap-4 rounded-xl border border-white/10 bg-white/5 p-4">
-        <img
-          class="rounded-lg shadow-2xl shadow-white/10 aspect-video object-cover"
-          src={image}
-          alt={`Imagen de referencia del proyecto ${title}`}
-        />
-        <div class="flex flex-col gap-2 flex-1">
-          <h3 class="text-2xl font-semibold text-yellow-200">{title}</h3>
-          <p class="text-base text-pretty text-gray-300 flex-1">{description}</p>
-          <ul class="flex gap-x-2 flex-wrap gap-y-2">
-            {tags.map((tagId) => {
-              const tag = TAGS[tagId];
-              return (
-                <li>
-                  <span
-                    class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`}
-                  >
-                    <tag.icon class="size-4" />
-                    {tag.name}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </li>
-    ))
-  }
-</ul>
+<section id="experiencia" class="py-20 sm:py-24">
+  <div class="container-page">
+    <p class="eyebrow">Experiencia en laboratorio</p>
+    <h2 class="section-title">Ensayos e inspecciones que ejecuté</h2>
+    <p class="section-lead">
+      Algunos de los trabajos que realicé como laboratorista e inspector en IDIEM entre 1979 y
+      2023.
+    </p>
+
+    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        PROJECTS.map(({ image, alt, title, description, tags }) => (
+          <li class="card flex flex-col overflow-hidden">
+            <Image
+              src={image}
+              alt={alt}
+              widths={[400, 640]}
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-lg font-semibold">{title}</h3>
+              <p class="mt-2 flex-1 text-muted">{description}</p>
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Categorías">
+                {tags.map((tagId) => (
+                  <li class="rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-muted">
+                    {TAGS[tagId]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

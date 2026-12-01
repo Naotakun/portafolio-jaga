@@ -1,13 +1,24 @@
-<header
-  class="flex justify-center items-center py-5 w-full xl:w-[1120px] mx-auto"
->
-  <nav class="flex flex-row flex-wrap justify-center gap-x-6 md:gap-x-10 gap-y-2 opacity-80">
-    <a href="#top">Inicio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#experiencia">Experiencia</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#normas">Normas</a>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+---
+import Logo from "./Logo.astro";
+import { NAV_LINKS } from "../data/nav";
+---
+
+<header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur">
+  <div class="container-page flex h-18 items-center justify-between gap-6">
+    <Logo />
+    <nav aria-label="Secciones" class="hidden lg:block">
+      <ul class="flex items-center gap-7 text-[0.95rem] font-medium text-muted">
+        {
+          NAV_LINKS.map(({ href, label }) => (
+            <li>
+              <a href={href} class="transition-colors hover:text-ink">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a href="#contacto" class="btn btn-primary min-h-11 px-5 text-[0.95rem]">Contactar</a>
+  </div>
 </header>

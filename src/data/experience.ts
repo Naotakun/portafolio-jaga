@@ -4,35 +4,42 @@ export interface Experience {
   description: string;
 }
 
+// Fuente: "Historia JAGA" (testimonio escrito por Joaquín Gutiérrez para IDIEM, 2023).
 export const EXPERIENCE: Experience[] = [
   {
-    date: "1978 – 1990",
-    title: "Técnico de Laboratorio de Materiales",
+    date: "1978",
+    title: "Dibujante Técnico · INACAP",
     description:
-      "Inicio de carrera realizando ensayos físicos y mecánicos sobre materiales de construcción: hormigones, morteros, aceros y recubrimientos, con emisión de reportes técnicos para la industria.",
+      "Termino mis estudios de Dibujante Técnico en INACAP y busco un lugar para realizar mi práctica profesional.",
   },
   {
-    date: "1990 – 2005",
-    title: "Encargado de Ensayos de Resistencia al Fuego",
+    date: "1979 – años 80",
+    title: "Dibujante Técnico · IDIEM, Universidad de Chile",
     description:
-      "Responsable de la operación de cámaras de ensayo y hornos de fuego. A cargo de ensayos de estabilidad, integridad y aislamiento térmico de muros, pisos y elementos de compartimentación.",
+      "Ingreso a IDIEM (Facultad de Ciencias Físicas y Matemáticas de la Universidad de Chile) en febrero de 1979 como practicante y quedo contratado en marzo de 1980. Dibujos topográficos, planos arquitectónicos, dibujos para certificados y revistas técnicas, e interpretación de planos.",
   },
   {
-    date: "2005 – 2018",
-    title: "Jefe de Laboratorio de Ensayos al Fuego",
+    date: "Años 80 y 90",
+    title: "Laboratorista · Física de la Construcción",
     description:
-      "Lideré la acreditación del laboratorio y la ejecución de ensayos bajo normas nacionales e internacionales, coordinando equipos técnicos y la gestión de equipos de medición y calibración.",
+      "Ejecución de ensayos de conductividad y transmitancia térmica en cámara térmica; en esas décadas realicé la mayoría de los ensayos de transmitancia del instituto. Apoyo en observaciones de microscopía electrónica de barrido e instrumentación.",
   },
   {
-    date: "2018 – 2025",
-    title: "Laboratorista Senior · Asesoría y Fiscalización",
+    date: "Años 90 – 2023",
+    title: "Laboratorista · Laboratorio de Incendios IDIEM",
     description:
-      "Asesoría técnica a fabricantes, mandantes y entidades de certificación en resistencia al fuego: diseño de programas de ensayo, redacción de informes y desarrollo de nuevos sistemas constructivos.",
+      "Ensayos de resistencia al fuego verticales (muros, tabiques, puertas) y horizontales (losas, techumbres, entrepisos) bajo NCh 935/1 y NCh 935/2; ensayos de comportamiento al fuego y no combustibilidad de plásticos, telas, alfombras, maderas y barnices; ensayo, inspección y certificación de extintores.",
+  },
+  {
+    date: "1979 – 2023",
+    title: "Inspector técnico en terreno y apoyo docente",
+    description:
+      "Inspecciones a lo largo del país: resistencia al fuego de escaleras, aislación térmica, pinturas intumescentes y acústica. Apoyo en cursos de la Escuela de Ingeniería (Física de la Construcción, Ingeniería contra Incendios) y clases auxiliares de resistencia al fuego para alumnos de 4° año.",
   },
   {
     date: "2026 – Actualidad",
-    title: "Consultor Independiente en Resistencia al Fuego",
+    title: "Consultor independiente en resistencia al fuego",
     description:
-      "Tras mi retiro, trabajo de forma independiente asesorando a fabricantes, constructores y mandantes en resistencia al fuego y materiales de construcción: revisión de informes, acompañamiento en certificación, peritajes y capacitación técnica.",
+      "Tras 44 años en IDIEM, pongo esa experiencia al servicio de fabricantes, constructoras, oficinas de arquitectura e ingeniería: inspección en terreno, asesoría en ensayos de fuego y capacitación técnica.",
   },
 ];

@@ -1,127 +1,26 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Badge from "../components/Badge.astro";
-import avatar from "../assets/avatar.svg";
-import SectionContainer from "../components/SectionContainer.astro";
-import LinkedInIcon from "../components/icons/LinkedIn.astro";
-import SocialPill from "../components/SocialPill.astro";
-import MailIcon from "../components/icons/Mail.astro";
-import WhatsAppIcon from "../components/icons/WhatsApp.astro";
-import Experience from "../components/Experience.astro";
-import BriefCase from "../components/icons/BriefCase.astro";
-import FlameIcon from "../components/icons/Flame.astro";
-import ShieldIcon from "../components/icons/Shield.astro";
-import FileTextIcon from "../components/icons/FileText.astro";
-import Projects from "../components/Projects.astro";
+import Hero from "../components/Hero.astro";
+import Highlights from "../components/Highlights.astro";
 import Services from "../components/Services.astro";
-import Norms from "../components/Norms.astro";
 import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Experience from "../components/Experience.astro";
+import Faq from "../components/Faq.astro";
 import Contact from "../components/Contact.astro";
-import UserIcon from "../components/icons/User.astro";
 import { SITE } from "../data/site";
 ---
 
 <Layout
-  title="JAGA · Asesorías en Resistencia al Fuego | +45 años de experiencia"
-  description="Consultor independiente en resistencia al fuego y materiales de construcción con más de 45 años de experiencia en Santiago de Chile. Asesoría técnica, revisión de informes de ensayo, acompañamiento en certificación, fiscalización y peritajes."
+  title={`JAGA · Asesoría en resistencia al fuego | ${SITE.yearsOfExperience} años de experiencia`}
+  description={`Consultor independiente en resistencia al fuego en Santiago de Chile, con ${SITE.yearsOfExperience} años como laboratorista e inspector en IDIEM, Universidad de Chile. Inspección en obra, preparación para ensayos de fuego, revisión de informes y capacitación.`}
 >
-  <main id="main" class="px-4">
-    <SectionContainer id="top" class="py-44 pb-32">
-      <img
-        class="rounded-full size-12 mb-4"
-        src={avatar.src}
-        alt={SITE.fullName}
-      />
-      <h1
-        class="text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10"
-      >
-        Hola, soy JAGA<a
-          href={SITE.linkedin}
-          target="_blank"
-          rel="noopener"
-          class="flex justify-center items-center"
-        >
-          <Badge>Disponible para asesorías</Badge>
-        </a>
-      </h1>
-      <p class="text-yellow-200/90 text-lg lg:text-xl font-medium mb-2">
-        {SITE.fullName}
-      </p>
-      <h2 class="text-xl lg:text-2xl text-wrap max-w-[700px]">
-        <span>+45 años de experiencia.</span
-        ><span class="text-yellow-200/90">
-          Consultor independiente en resistencia al fuego y materiales de la
-          construcción.</span
-        >
-        <span class="text-red-200/90"> De Santiago, Chile.</span><span
-          class="opacity-75"
-        >
-          Asesoría técnica, revisión de informes de ensayo, acompañamiento en
-          certificación, fiscalización y peritajes.</span
-        >
-      </h2>
-      <nav class="flex gap-4 mt-8 flex-wrap">
-        <SocialPill href={SITE.linkedin}>
-          <LinkedInIcon class="size-4 md:size-6" />
-          LinkedIn
-        </SocialPill>
-        <SocialPill href={`mailto:${SITE.email}`}>
-          <MailIcon class="size-4 md:size-6" />
-          {SITE.email}
-        </SocialPill>
-        <SocialPill href={`https://wa.me/${SITE.whatsapp}`}>
-          <WhatsAppIcon class="size-4 md:size-6" />
-          WhatsApp
-        </SocialPill>
-      </nav>
-    </SectionContainer>
-
-    <SectionContainer id="servicios">
-      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
-        <ShieldIcon class="size-6" />
-        Servicios
-      </h2>
-      <Services />
-    </SectionContainer>
-
-    <SectionContainer id="experiencia">
-      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
-        <BriefCase class="size-6" />
-        Experiencia Laboral
-      </h2>
-      <Experience />
-    </SectionContainer>
-
-    <SectionContainer id="proyectos">
-      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
-        <FlameIcon class="size-6" />
-        Proyectos
-      </h2>
-      <Projects />
-    </SectionContainer>
-
-    <SectionContainer id="normas">
-      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
-        <FileTextIcon class="size-6" />
-        Normas y Certificaciones
-      </h2>
-      <Norms />
-    </SectionContainer>
-
-    <SectionContainer id="sobre-mi">
-      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
-        <UserIcon class="size-6" />
-        Sobre mí
-      </h2>
-      <About />
-    </SectionContainer>
-
-    <SectionContainer id="contacto">
-      <h2 class="text-3xl font-semibold mb-7 flex gap-x-3 items-center">
-        <MailIcon class="size-6" />
-        Contacto
-      </h2>
-      <Contact />
-    </SectionContainer>
-  </main>
+  <Hero />
+  <Highlights />
+  <Services />
+  <About />
+  <Projects />
+  <Experience />
+  <Faq />
+  <Contact />
 </Layout>

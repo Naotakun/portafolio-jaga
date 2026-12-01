@@ -1,3 +1,98 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Tema JAGA: claro, sobrio y cálido. Un solo color de acento (naranja fuego)
+ * reservado para acciones y detalles. Contrastes verificados ≥ 4.5:1.
+ */
+@theme {
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+
+  --color-paper: #fafaf7; /* fondo general */
+  --color-surface: #ffffff; /* tarjetas */
+  --color-ink: #1c1917; /* texto principal (16:1 sobre paper) */
+  --color-muted: #57534e; /* texto secundario (7:1 sobre paper) */
+  --color-line: #e7e5e4; /* bordes */
+  --color-brand: #c2410c; /* acento / botones (5.2:1 con blanco) */
+  --color-brand-dark: #9a3412; /* hover del acento */
+  --color-brand-soft: #fff1e6; /* fondos suaves del acento */
+  --color-night: #1c1917; /* franjas oscuras */
+  --color-ember: #fdba74; /* acento sobre fondo oscuro (10:1 sobre night) */
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* compensa el header fijo al saltar a una sección */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold tracking-wide text-brand uppercase;
+  }
+
+  .section-title {
+    @apply mt-2 text-3xl font-bold tracking-tight sm:text-4xl;
+  }
+
+  .section-lead {
+    @apply mt-4 max-w-2xl text-lg text-muted;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors duration-200;
+  }
+
+  /* Usar siempre junto a .btn: class="btn btn-primary" */
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-surface text-ink hover:border-ink/40;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+}
